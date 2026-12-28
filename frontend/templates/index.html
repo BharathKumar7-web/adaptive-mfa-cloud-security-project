@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Home | Adaptive MFA{% endblock %}{% block content %}
+<section class="hero"><p class="eyebrow">CLOUD SECURITY · ZERO TRUST</p><h1>Adaptive Multi-Factor Authentication</h1><p>Risk-aware access control that adjusts verification requirements according to login context.</p><div class="actions"><a class="button" href="{{ url_for('register') }}">Create account</a><a class="button secondary" href="{{ url_for('login') }}">Secure login</a></div></section>
+<section class="cards"><article><h3>Risk assessment</h3><p>Evaluates registered IP, device information and recent failed attempts.</p></article><article><h3>Adaptive MFA</h3><p>Requests additional verification as the calculated risk increases.</p></article><article><h3>Zero Trust</h3><p>Checks required factors before granting access to the dashboard.</p></article></section>
+{% endblock %}

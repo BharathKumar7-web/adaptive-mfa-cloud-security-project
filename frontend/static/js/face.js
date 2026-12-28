@@ -1,0 +1,3 @@
+const video=document.getElementById('video'), canvas=document.getElementById('canvas'), statusText=document.getElementById('cameraStatus');
+navigator.mediaDevices?.getUserMedia({video:true}).then(stream=>{video.srcObject=stream;}).catch(()=>{statusText.textContent='Camera unavailable or permission denied. Use localhost or HTTPS and allow camera access.';});
+document.getElementById('capture').addEventListener('click',()=>{if(!video.videoWidth){statusText.textContent='Camera is not ready.';return;}canvas.width=video.videoWidth;canvas.height=video.videoHeight;canvas.getContext('2d').drawImage(video,0,0);document.getElementById('face_image').value=canvas.toDataURL('image/png');document.getElementById('faceForm').submit();});
